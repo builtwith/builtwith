@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "d35129be-1dfa-459d-aa4b-8877b23a6d74",
     "name": "Lists API 📃📃📃",
-    "description": "- Endpoint: `GET /lists13/api.{json|xml|txt|csv|tsv}` - sites using a technology.\n- Example: `https://api.builtwith.com/lists13/api.json?KEY=YOUR_KEY&TECH=Shopify`\n- Requires a subscription (see WhoAmI `credits.costs.lists_api`).\n\n### Parameters\n- `KEY` (required) - your API key.\n- `TECH` (required) - technology name; replace spaces with dashes, for example `AB-Tasty`. Validate names for free with the Trends API (`/trends/v6/`) before spending credits.\n- `OTHERTECHS` - comma-separated technology names; results must use `TECH` and all technologies in `OTHERTECHS`. Maximum 16, for example `Google-Analytics,Meta-Pixel`.\n- `META` (`yes`) - include meta data (names, titles, social links, addresses, emails, telephone numbers, traffic ranks etc.).\n- `COUNTRY` - filter by TLD extension and/or country address; ISO 3166-1 alpha-2 (except UK); comma for multiple, for example `AU,NZ`.\n- `OFFSET` - next page anchor; use the exact `NextOffset` value from the previous response. `END` means no more results.\n- `SINCE` - live sites using the technology since a time; accepts dates and natural language such as `30 Days Ago` or `Last January`.\n- `ALL` (`yes`) - all sites including historical; cannot be used with `SINCE`.\n- Numeric filters use `number|operator`, where operator is `EQ`, `LT`, `LTE`, `GT`, or `GTE`; if omitted, `GTE` is used. Multiple attribute filters are combined with AND.\n- `SPEND` - monthly technology spend, for example `100|GT`.\n- `REVENUE` - estimated sales revenue for eCommerce sites.\n- `SKU` - unique product count found on the eCommerce portion of the site.\n- `FOLLOWERS` - social follower count.\n- `EMPLOYEES` - employee count.\n- `SITEMAP` - sitemap URL count.\n- `PAGERANK` - Page Rank Top 100m traffic rank.\n- `BWRANK` - BuiltWith rank.\n- `TRANCO` - Tranco Top 1m traffic rank.\n- `MAJESTIC` - Majestic Top 1m link rank.\n- `BWS` - BuiltWith site ranking attribute.\n- `ECAT` - eCommerce category id, for example `12|EQ`.\n- `AIM`, `AIO`, `AIR`, `AIV` - AI maturity, openness, readiness, and visibility scores.\n- Example filtered request: `https://api.builtwith.com/lists13/api.json?KEY=YOUR_KEY&TECH=Shopify&REVENUE=100000|GT&SPEND=100|GTE&COUNTRY=US`\n\n### Response\nTop level: `NextOffset` (pass as `OFFSET` for the next page; `END` when finished), `Results[]`, and potentially `Errors[]`.\n\nResult fields:\n- `D` - a website that matches the query.\n- `LOS` - array of locations on the site where the technology was detected recently.\n- `FD` / `LD` - epoch seconds the technology was first/last detected.\n- `S` - monthly technology spend average in USD.\n- `SKU` - unique product count on the eCommerce portion of the site.\n- `R` - estimated sales revenue for eCommerce sites.\n- `F` - social followers.\n- `E` - employee count.\n- `A` - Page Rank Top 100m traffic rank.\n- `Q` - Tranco Top 1m traffic rank.\n- `M` - Majestic Top 1m link rank.\n- `U` - Umbrella Top 1m traffic rank.\n- `META` - meta object, supplied when `META=yes`: `CompanyName`, `City`, `Postcode`, `State`, `Country`, `Vertical`, `PrimaryBusiness` (classification name), `Telephones[]`, `Emails[]`, `Social[]`, `Titles[]`.\n\nSample response (`https://api.builtwith.com/samples/list_api_v12.json`):\n```json\n{\n  \"NextOffset\": \"opaque-next-offset\",\n  \"Results\": [\n    {\n      \"D\": \"example-shop.com\",\n      \"FI\": 1725494400,\n      \"LI\": 1767657600,\n      \"Country\": \"US\"\n    }\n  ]\n}\n```\n\nUpdated 2026-11-10 from https://api.builtwith.com/llms-full.txt. Set KEY locally. Requests are examples; sending data requests may consume credits. Optional query parameters are disabled until selected.",
+    "description": "- Endpoint: `GET /lists14/api.{json|xml|txt|csv|tsv}` - sites using a technology.\n- Example: `https://api.builtwith.com/lists14/api.json?KEY=YOUR_KEY&TECH=Shopify`\n- Requires a subscription (see WhoAmI `credits.costs.lists_api`).\n\n### Parameters\n- `KEY` (required) - your API key.\n- `TECH` (required) - technology name; replace spaces with dashes, for example `AB-Tasty`. Validate names for free with the Trends API (`/trends/v6/`) before spending credits.\n- `OTHERTECHS` - comma-separated technology names; results must use `TECH` and all technologies in `OTHERTECHS`. Maximum 16, for example `Google-Analytics,Meta-Pixel`.\n- `META` (`yes`) - include meta data (names, titles, social links, addresses, emails, telephone numbers, traffic ranks etc.).\n- `COUNTRY` - filter by TLD extension and/or country address; ISO 3166-1 alpha-2 (except UK); comma for multiple, for example `AU,NZ`.\n- `OFFSET` - next page anchor; use the exact `NextOffset` value from the previous response. `END` means no more results.\n- `SINCE` - live sites using the technology since a time; accepts dates and natural language such as `30 Days Ago` or `Last January`.\n- `ALL` (`yes`) - all sites including historical; cannot be used with `SINCE`.\n- Numeric filters use `number|operator`, where operator is `EQ`, `LT`, `LTE`, `GT`, or `GTE`; if omitted, `GTE` is used. Multiple attribute filters are combined with AND.\n- `SPEND` - monthly technology spend, for example `100|GT`.\n- `REVENUE` - estimated sales revenue for eCommerce sites.\n- `SKU` - unique product count found on the eCommerce portion of the site.\n- `FOLLOWERS` - social follower count.\n- `EMPLOYEES` - employee count.\n- `SITEMAP` - sitemap URL count.\n- `PAGERANK` - Page Rank Top 100m traffic rank.\n- `BWRANK` - BuiltWith rank.\n- `TRANCO` - Tranco Top 1m traffic rank.\n- `MAJESTIC` - Majestic Top 1m link rank.\n- `BWS` - BuiltWith site ranking attribute.\n- `AIM`, `AIO`, `AIR`, `AIV` - AI maturity, openness, readiness, and visibility scores.\n- `ECOMMERCE_CATEGORY` - what an eCommerce site sells, by name with dashes for spaces, for example `Health-Beauty`. Valid names: `GET /lists14/api.json?ECOMMERCE_CATEGORIES=yes`.\n- `PRIMARY_BUSINESS` - primary business name with dashes for spaces, for example `Accounting-Tax`; comma-separate to match any. Valid names: `GET /lists14/api.json?PRIMARY_BUSINESSES=yes`.\n- `BUSINESS_MODEL` - `B2B`, `B2C`, `D2C`, `B2G`, `C2C`, `C2B`, `Nonprofit`, `Government` or `Personal`; comma-separate to match any.\n- `TARGET_CUSTOMER` - `Consumers`, `Government`, `Educational-Institutions`, `Nonprofits`, `Manufacturers`, `Retailers`, `Wholesalers`, `Distributors`, `Professional-Service-Providers`, `Independent-Professionals`, `Developers`, `Agencies` or `Businesses`.\n- `CUSTOMER_SIZE` - `Small-Business`, `Mid-Market` or `Large-Enterprise`.\n- `PRIMARY_BUSINESS`, `BUSINESS_MODEL`, `TARGET_CUSTOMER` and `CUSTOMER_SIZE` are combined with AND. Pages can hold fewer or more results than usual, or none, when they are used; keep following `NextOffset` until `END`.\n- Example filtered request: `https://api.builtwith.com/lists14/api.json?KEY=YOUR_KEY&TECH=Shopify&REVENUE=100000|GT&SPEND=100|GTE&COUNTRY=US`\n\n### Response\nTop level: `NextOffset` (pass as `OFFSET` for the next page; `END` when finished), `Results[]`, and potentially `Errors[]`.\n\nResult fields:\n- `D` - a website that matches the query.\n- `LOS` - array of locations on the site where the technology was detected recently.\n- `FD` / `LD` - epoch seconds the technology was first/last detected.\n- `S` - monthly technology spend average in USD.\n- `SKU` - unique product count on the eCommerce portion of the site.\n- `R` - estimated sales revenue for eCommerce sites.\n- `F` - social followers.\n- `E` - employee count.\n- `A` - Page Rank Top 100m traffic rank.\n- `Q` - Tranco Top 1m traffic rank.\n- `M` - Majestic Top 1m link rank.\n- `U` - Umbrella Top 1m traffic rank.\n- `META` - meta object, supplied when `META=yes`: `CompanyName`, `City`, `Postcode`, `State`, `Country`, `Vertical`, `PrimaryBusiness` (classification name), `BusinessModel[]`, `TargetCustomer[]`, `CustomerSize[]` (business classifications, most likely first, each `{Name, Likelihood}` with `Likelihood` from 0 to 100; empty when unclassified), `EcommerceCategory` (category name), `AIMaturity`, `AIOpenness`, `AIReadiness`, `AIVisibility`, `BWRank`, `Sitemap`, `company_reg[]` (`{type, number}`), `Telephones[]`, `Emails[]`, `Social[]`, `Titles[]`.\n\nSample response (`https://api.builtwith.com/samples/list_api_v12.json`):\n```json\n{\n  \"NextOffset\": \"opaque-next-offset\",\n  \"Results\": [\n    {\n      \"D\": \"example-shop.com\",\n      \"FI\": 1725494400,\n      \"LI\": 1767657600,\n      \"Country\": \"US\"\n    }\n  ]\n}\n```\n\nUpdated 2026-12-06 from https://api.builtwith.com/llms-full.txt. Set KEY locally for authenticated requests.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -16,7 +16,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://api.builtwith.com/lists13/api.json?KEY={{KEY}}&TECH=Shopify",
+          "raw": "https://api.builtwith.com/lists14/api.json?KEY={{KEY}}&TECH=Shopify",
           "protocol": "https",
           "host": [
             "api",
@@ -24,7 +24,7 @@
             "com"
           ],
           "path": [
-            "lists13",
+            "lists14",
             "api.json"
           ],
           "query": [
@@ -61,7 +61,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://api.builtwith.com/lists13/api.json?KEY={{KEY}}&TECH=Shopify&SINCE=One%20Week%20Ago",
+          "raw": "https://api.builtwith.com/lists14/api.json?KEY={{KEY}}&TECH=Shopify&SINCE=One%20Week%20Ago",
           "protocol": "https",
           "host": [
             "api",
@@ -69,7 +69,7 @@
             "com"
           ],
           "path": [
-            "lists13",
+            "lists14",
             "api.json"
           ],
           "query": [
@@ -113,7 +113,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://api.builtwith.com/lists13/api.json?KEY={{KEY}}&TECH=Shopify&ALL=yes",
+          "raw": "https://api.builtwith.com/lists14/api.json?KEY={{KEY}}&TECH=Shopify&ALL=yes",
           "protocol": "https",
           "host": [
             "api",
@@ -121,7 +121,7 @@
             "com"
           ],
           "path": [
-            "lists13",
+            "lists14",
             "api.json"
           ],
           "query": [
@@ -165,7 +165,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://api.builtwith.com/lists13/api.json?KEY={{KEY}}&TECH=Shopify&META=yes",
+          "raw": "https://api.builtwith.com/lists14/api.json?KEY={{KEY}}&TECH=Shopify&META=yes",
           "protocol": "https",
           "host": [
             "api",
@@ -173,7 +173,7 @@
             "com"
           ],
           "path": [
-            "lists13",
+            "lists14",
             "api.json"
           ],
           "query": [
@@ -213,7 +213,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://api.builtwith.com/lists13/api.json?KEY={{KEY}}&TECH=Shopify&COUNTRY=US&SPEND=100%7CGTE&REVENUE=100000%7CGT",
+          "raw": "https://api.builtwith.com/lists14/api.json?KEY={{KEY}}&TECH=Shopify&COUNTRY=US&SPEND=100%7CGTE&REVENUE=100000%7CGT",
           "protocol": "https",
           "host": [
             "api",
@@ -221,7 +221,7 @@
             "com"
           ],
           "path": [
-            "lists13",
+            "lists14",
             "api.json"
           ],
           "query": [
@@ -300,10 +300,34 @@
               "description": "Optional numeric attribute filter."
             },
             {
-              "key": "ECAT",
-              "value": "1|GTE",
-              "disabled": true,
-              "description": "Optional numeric attribute filter."
+              "key": "ECOMMERCE_CATEGORY",
+              "value": "Health-Beauty",
+              "description": "Ecommerce category",
+              "disabled": true
+            },
+            {
+              "key": "PRIMARY_BUSINESS",
+              "value": "Accounting-Tax",
+              "description": "Primary business",
+              "disabled": true
+            },
+            {
+              "key": "BUSINESS_MODEL",
+              "value": "B2B",
+              "description": "Business model",
+              "disabled": true
+            },
+            {
+              "key": "TARGET_CUSTOMER",
+              "value": "Retailers",
+              "description": "Target customer",
+              "disabled": true
+            },
+            {
+              "key": "CUSTOMER_SIZE",
+              "value": "Mid-Market",
+              "description": "Customer size",
+              "disabled": true
             },
             {
               "key": "AIM",
@@ -355,10 +379,72 @@
             }
           ]
         },
-        "description": "Subscription required. Numeric filters combine with AND; operators EQ, LT, LTE, GT, GTE (default GTE). ALL and SINCE cannot be combined.",
+        "description": "Filter by named business classifications and numeric attributes. Follow NextOffset through empty pages until END.",
         "auth": {
           "type": "noauth"
         }
+      },
+      "response": []
+    },
+    {
+      "name": "List ecommerce categories",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [],
+        "url": {
+          "raw": "https://api.builtwith.com/lists14/api.json?ECOMMERCE_CATEGORIES=yes",
+          "protocol": "https",
+          "host": [
+            "api",
+            "builtwith",
+            "com"
+          ],
+          "path": [
+            "lists14",
+            "api.json"
+          ],
+          "query": [
+            {
+              "key": "ECOMMERCE_CATEGORIES",
+              "value": "yes"
+            }
+          ]
+        },
+        "description": "Public lookup returning Id and Name. Use Id as the filter value."
+      },
+      "response": []
+    },
+    {
+      "name": "List primary businesses",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [],
+        "url": {
+          "raw": "https://api.builtwith.com/lists14/api.json?PRIMARY_BUSINESSES=yes",
+          "protocol": "https",
+          "host": [
+            "api",
+            "builtwith",
+            "com"
+          ],
+          "path": [
+            "lists14",
+            "api.json"
+          ],
+          "query": [
+            {
+              "key": "PRIMARY_BUSINESSES",
+              "value": "yes"
+            }
+          ]
+        },
+        "description": "Public lookup returning Id and Name. Use Id as the filter value."
       },
       "response": []
     },
@@ -374,7 +460,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "https://api.builtwith.com/lists13/api.xml?KEY={{KEY}}&TECH=Shopify",
+              "raw": "https://api.builtwith.com/lists14/api.xml?KEY={{KEY}}&TECH=Shopify",
               "protocol": "https",
               "host": [
                 "api",
@@ -382,7 +468,7 @@
                 "com"
               ],
               "path": [
-                "lists13",
+                "lists14",
                 "api.xml"
               ],
               "query": [
@@ -418,7 +504,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "https://api.builtwith.com/lists13/api.txt?KEY={{KEY}}&TECH=Shopify",
+              "raw": "https://api.builtwith.com/lists14/api.txt?KEY={{KEY}}&TECH=Shopify",
               "protocol": "https",
               "host": [
                 "api",
@@ -426,7 +512,7 @@
                 "com"
               ],
               "path": [
-                "lists13",
+                "lists14",
                 "api.txt"
               ],
               "query": [
@@ -462,7 +548,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "https://api.builtwith.com/lists13/api.csv?KEY={{KEY}}&TECH=Shopify",
+              "raw": "https://api.builtwith.com/lists14/api.csv?KEY={{KEY}}&TECH=Shopify",
               "protocol": "https",
               "host": [
                 "api",
@@ -470,7 +556,7 @@
                 "com"
               ],
               "path": [
-                "lists13",
+                "lists14",
                 "api.csv"
               ],
               "query": [
@@ -506,7 +592,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "https://api.builtwith.com/lists13/api.tsv?KEY={{KEY}}&TECH=Shopify",
+              "raw": "https://api.builtwith.com/lists14/api.tsv?KEY={{KEY}}&TECH=Shopify",
               "protocol": "https",
               "host": [
                 "api",
@@ -514,7 +600,7 @@
                 "com"
               ],
               "path": [
-                "lists13",
+                "lists14",
                 "api.tsv"
               ],
               "query": [

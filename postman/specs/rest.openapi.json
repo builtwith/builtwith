@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "BuiltWith REST API",
-    "version": "2026.11.10.1",
+    "version": "2026.12.06.1",
     "description": "Current BuiltWith REST contracts, refined from reviewed server serialization and maintained C# SDK models. Optional fields may be omitted. Response objects allow additional fields for forward compatibility. Financial/social source-specific payloads and remote MCP Overview extensions remain intentionally open. Maintained with the collections at https://github.com/builtwith/builtwith/tree/main/postman.",
     "contact": {
       "name": "BuiltWith Support",
@@ -289,7 +289,7 @@
             "format": "int32"
           },
           "META": {
-            "$ref": "#/components/schemas/ListMetadata"
+            "$ref": "#/components/schemas/AskMetadata"
           }
         },
         "additionalProperties": true,
@@ -762,6 +762,24 @@
             "items": {
               "$ref": "#/components/schemas/DomainCompanyRegistration"
             }
+          },
+          "BusinessModel": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BusinessProperty"
+            }
+          },
+          "TargetCustomer": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BusinessProperty"
+            }
+          },
+          "CustomerSize": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BusinessProperty"
+            }
           }
         },
         "additionalProperties": true,
@@ -866,7 +884,7 @@
             "type": "number",
             "minimum": 0,
             "maximum": 1,
-            "description": "v26 confidence; retained even when text fields are hidden."
+            "description": "Technology detection confidence, retained even when text fields are hidden."
           },
           "Categories": {
             "type": "array",
@@ -2506,6 +2524,201 @@
         "additionalProperties": true,
         "description": "Reviewed BuiltWith C# SDK model: VectorSearchResult"
       },
+      "ListFilterValue": {
+        "type": "object",
+        "properties": {
+          "Id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "Name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "description": "Reviewed BuiltWith C# SDK model: ListFilterValue"
+      },
+      "ListMetadata": {
+        "type": "object",
+        "properties": {
+          "Social": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "CompanyName": {
+            "type": "string"
+          },
+          "Telephones": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "Emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "City": {
+            "type": "string"
+          },
+          "State": {
+            "type": "string"
+          },
+          "Postcode": {
+            "type": "string"
+          },
+          "Country": {
+            "type": "string"
+          },
+          "Vertical": {
+            "type": "string"
+          },
+          "PrimaryBusiness": {
+            "type": "string"
+          },
+          "Titles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "BusinessModel": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BusinessProperty"
+            }
+          },
+          "TargetCustomer": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BusinessProperty"
+            }
+          },
+          "CustomerSize": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BusinessProperty"
+            }
+          },
+          "EcommerceCategory": {
+            "type": "string"
+          },
+          "company_reg": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DomainCompanyRegistration"
+            }
+          },
+          "AIMaturity": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "AIOpenness": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "AIReadiness": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "AIVisibility": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "BWRank": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "Sitemap": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "description": "Reviewed server wire model: jobject/list/v12/result.cs#MetaData"
+      },
+      "BusinessProperty": {
+        "type": "object",
+        "properties": {
+          "Name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "Likelihood": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": true,
+        "description": "Reviewed BuiltWith C# SDK model: BusinessProperty"
+      },
       "DomainSpendHistory": {
         "type": "object",
         "properties": {
@@ -2845,58 +3058,6 @@
         },
         "additionalProperties": true,
         "description": "Reviewed server wire model: jobject/domain/v22/result.cs#DBRecord"
-      },
-      "ListMetadata": {
-        "type": "object",
-        "properties": {
-          "Social": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "CompanyName": {
-            "type": "string"
-          },
-          "Telephones": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "Emails": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "City": {
-            "type": "string"
-          },
-          "State": {
-            "type": "string"
-          },
-          "Postcode": {
-            "type": "string"
-          },
-          "Country": {
-            "type": "string"
-          },
-          "Vertical": {
-            "type": "string"
-          },
-          "PrimaryBusiness": {
-            "type": "string"
-          },
-          "Titles": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "additionalProperties": true,
-        "description": "Reviewed server wire model: jobject/list/v12/result.cs#MetaData"
       },
       "WhoAmIResponse": {
         "type": "object",
@@ -3453,7 +3614,7 @@
             "type": "number",
             "minimum": 0,
             "maximum": 1,
-            "description": "v26 confidence; retained even when text fields are hidden."
+            "description": "Technology detection confidence, retained even when text fields are hidden."
           },
           "Categories": {
             "type": "array",
@@ -3829,6 +3990,58 @@
         "additionalProperties": true,
         "description": "Reviewed server wire model: jobject/domain/v22/result.cs#DBRecord"
       },
+      "AskMetadata": {
+        "type": "object",
+        "properties": {
+          "Social": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "CompanyName": {
+            "type": "string"
+          },
+          "Telephones": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "Emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "City": {
+            "type": "string"
+          },
+          "State": {
+            "type": "string"
+          },
+          "Postcode": {
+            "type": "string"
+          },
+          "Country": {
+            "type": "string"
+          },
+          "Vertical": {
+            "type": "string"
+          },
+          "PrimaryBusiness": {
+            "type": "string"
+          },
+          "Titles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true,
+        "description": "Reviewed server wire model: jobject/list/v12/result.cs#MetaData"
+      },
       "TagType": {
         "type": "object",
         "properties": {
@@ -4011,7 +4224,7 @@
   "tags": [
     {
       "name": "Agent_Authorization_API",
-      "description": "Allows an AI agent to obtain a temporary `bw-` prefixed API token without asking the user to paste an API key.\n\n1. Start:\n   - `POST https://api.builtwith.com/agent-auth/start`\n   - No body and no API key required.\n\nResponse:\n```json\n{\n  \"device_code\": \"11c3dd0e3a014816a5c62a04b0f00097\",\n  \"verification_uri\": \"https://api.builtwith.com/device-auth?code=11c3dd0e3a014816a5c62a04b0f00097\",\n  \"expires_in\": 900,\n  \"interval\": 5\n}\n```\n\n2. Send the user to `verification_uri` in a browser where they can log in to BuiltWith and approve access.\n3. Poll:\n   - `POST https://api.builtwith.com/agent-auth/token`\n   - Body: `{\"device_code\":\"<device_code>\"}`\n   - Poll no faster than `interval` seconds.\n\nToken responses:\n```json\n{\"error\":\"authorization_pending\"}\n{\"access_token\":\"bw-...\",\"token_type\":\"bearer\",\"expires_in\":86400}\n{\"error\":\"access_denied\"}\n{\"error\":\"expired_token\"}\n```\n\nDenied and expired responses use HTTP 400. Always parse the response body even on 4xx.\n\nUse approved tokens as `KEY=bw-...` on REST endpoints:\n```text\nhttps://api.builtwith.com/v26/api.json?KEY={{KEY}}&LOOKUP=example.com\n```\n\nUpdated 2026-11-10 from https://api.builtwith.com/llms-full.txt. Set KEY locally. Requests are examples; sending data requests may consume credits. Optional query parameters are disabled until selected."
+      "description": "Allows an AI agent to obtain a temporary `bw-` prefixed API token without asking the user to paste an API key.\n\n1. Start:\n   - `POST https://api.builtwith.com/agent-auth/start`\n   - No body and no API key required.\n\nResponse:\n```json\n{\n  \"device_code\": \"11c3dd0e3a014816a5c62a04b0f00097\",\n  \"verification_uri\": \"https://api.builtwith.com/device-auth?code=11c3dd0e3a014816a5c62a04b0f00097\",\n  \"expires_in\": 900,\n  \"interval\": 5\n}\n```\n\n2. Send the user to `verification_uri` in a browser where they can log in to BuiltWith and approve access.\n3. Poll:\n   - `POST https://api.builtwith.com/agent-auth/token`\n   - Body: `{\"device_code\":\"<device_code>\"}`\n   - Poll no faster than `interval` seconds.\n\nToken responses:\n```json\n{\"error\":\"authorization_pending\"}\n{\"access_token\":\"bw-...\",\"token_type\":\"bearer\",\"expires_in\":86400}\n{\"error\":\"access_denied\"}\n{\"error\":\"expired_token\"}\n```\n\nDenied and expired responses use HTTP 400. Always parse the response body even on 4xx.\n\nUse approved tokens as `KEY=bw-...` on REST endpoints:\n```text\nhttps://api.builtwith.com/v27/api.json?KEY={{KEY}}&LOOKUP=example.com\n```\n\nUpdated 2026-11-10 from https://api.builtwith.com/llms-full.txt. Set KEY locally. Requests are examples; sending data requests may consume credits. Optional query parameters are disabled until selected."
     },
     {
       "name": "Ask_API",
@@ -4031,7 +4244,7 @@
     },
     {
       "name": "Domain_API",
-      "description": "- Endpoint: `GET /v26/api.{json|xml|csv|xlsx}` - technology and metadata for a domain.\n- Example: `https://api.builtwith.com/v26/api.json?KEY=YOUR_KEY&LOOKUP=example.com`\nDomain API v26 includes `Meta.company_reg`, an array of company registrations with string `type` and `number` fields, for example `\"company_reg\": [{\"type\":\"ABN\",\"number\":\"23232322\"}]`. The array is empty when no registrations are available, including with `NOMETA=yes`. Registration numbers are strings to preserve leading zeros. Company registration metadata is available in JSON and XML.\n\n- Credits: 1 per domain looked up.\n- `v26` includes `Result.SpendHistory` (historic monthly spend as `{D, S}` pairs), per-result `SalesRevenue`, and per-technology `Id`; earlier Domain API versions remain available with their existing response formats and omit `confidence`.\n\n### Parameters\n- `KEY` (required) - your API key.\n- `LOOKUP` (required) - root domain to look up. Multi-lookup: up to 16 domains as CSV, for example `cnn.com,about.com,builtwith.com`.\n- `HIDETEXT` (`yes`) - hide technology description, link, tag and category fields.\n- `HIDEDL` (`yes`) - hide technology description and link fields (keep tag and categories).\n- `LIVEONLY` (`yes`) - only return technologies considered live.\n- `TRUST` (`yes`) - include Trust data, same as an additional Trust API call; uses an additional API credit.\n- `NOMETA` (`yes`) - no meta data (address, names etc.) returned; improves performance.\n- `NOPII` (`yes`) - remove people names/emails. EU and California PII is automatically removed regardless.\n- `NOATTR` (`yes`) - no attributes data returned; improves performance.\n- `IP` (`yes`) - include IP address information when available.\n- `FDRANGE` (`YYYY-MM-DD|YYYY-MM-DD`) - filter technologies by first detected date range.\n- `LDRANGE` (`YYYY-MM-DD|YYYY-MM-DD`) - filter technologies by last detected date range.\n\n### Index lookups (no LOOKUP needed)\n- `GET /v26/api.json?KEY=YOUR_KEY&CATEGORIES=yes` - full technology category index (tags with sub-categories).\n- `GET /v26/api.json?KEY=YOUR_KEY&VERTICALS=1` - list of valid `Vertical` values.\n\n### Response object\nFormat: `Results[ Lookup, Result -> Paths[ Path -> Technologies[Technology] ], Meta, Attributes ], Errors[]`\n\nResult-level fields:\n- `Lookup` - the domain that was looked up.\n- `IsDB` - `True`/`False`/`Misleading`: whether the lookup used the database or visited the site; `Misleading` means a user-generated-content site profile.\n- `Result.Spend` - average monthly USD tech spend based on detected technologies.\n- `Result.SalesRevenue` - estimated monthly USD sales revenue for eCommerce sites (0 for non-eCommerce).\n- `Result.SpendHistory` - array of `{D, S}` (epoch-millisecond date, USD spend) across domain coverage; max 60 periods between first/last indexed.\n- `Meta` - meta data object (below).\n- `Attributes` - attributes object (below).\n- `FirstIndexed` / `LastIndexed` - earliest/most recent index points for the entire domain.\n\nPath fields:\n- `Domain` - the root domain.\n- `Url` - `dd` means path data built from multiple sub-pages (domain-only lookups).\n- `SubDomain` - subdomain of the profile (e.g. `blog` + `disney.com` = blog.disney.com).\n- `FirstIndexed` / `LastIndexed` - earliest/most recent index points for this path.\n\nTechnology fields:\n- `Name` - name of the technology found.\n- `Id` - BuiltWith technology integer identifier (v26).\n- `Parent` - parent technology name (for versions etc.).\n- `Description` - description of the technology.\n- `Link` - link to the technology website.\n- `IsPremium` - is this a paid technology: `yes`, `no`, or `maybe`.\n- `Tag` - base category (see the `CATEGORIES=yes` index).\n- `Categories` - array of sub-categories for the tag.\n- `FirstDetected` / `LastDetected` - dates the technology was first/last detected.\n- `confidence` - lowercase numeric field in every v26 technology record, from 0 to 1 inclusive. JSON uses `\"confidence\": 0.75`; XML uses `<confidence>0.75</confidence>`. CSV/XLSX include a `confidence` column. See the scoring rules below.\n\n### Technology confidence scoring\n\nRecords whose `Tag` is `operations` always have `confidence` of 0.5, overriding all scam/gambling, parked and one-off rules. Tag matching is case-insensitive.\n\nAll other technologies start at 1. Apply these rules in order:\n\n1. If any active technology's `Name` ends with ` scam` or equals `Gambling Content`, set scores to 0 except technologies whose names end with ` scam` or equal `Gambling Content` and records whose `Tag` is `hosting`, `mx`, `parked`, `registrar`, `ns` or `Server`.\n2. If any active technology's `Tag` is `parked`, subtract 0.5 from every score except records tagged `parked` or `hosting`.\n3. If a technology's `FirstDetected` equals its `LastDetected`, subtract 0.25 from that record. This one-off deduction also applies to scam, Gambling Content, parked, hosting and other server records.\n4. Clamp the final score to a minimum of 0. Deductions combine; the resulting score is always between 0 and 1.\n\nName suffix and tag comparisons are case-insensitive. The leading space in ` scam` is required; `Gambling Content` must match the whole name. Active means `LastDetected` is strictly later than the current full database update cutoff, matching `LIVEONLY`. Historical scam, Gambling Content or parked detections do not trigger domain-wide deductions.\n\nScam/gambling and parked signals apply across all paths within each lookup domain, independently for each domain in a batch. Signals are captured before `FDRANGE`, `LDRANGE` or `LIVEONLY` can remove detections. `HIDETEXT` and `HIDEDL` do not change the scores or remove `confidence`.\n\nExamples:\n\n| Technology and domain signals | confidence |\n| --- | --- |\n| Any operations-tagged record, regardless of detection dates or active scam/parked signals | 0.5 |\n| Ordinary repeated detection, no active scam or parked signal | 1 |\n| Ordinary one-off detection, no active scam or parked signal | 0.75 |\n| Ordinary repeated detection on an actively parked domain | 0.5 |\n| Ordinary one-off detection on an actively parked domain | 0.25 |\n| Ordinary detection on a domain with an active scam or Gambling Content technology | 0 |\n| Repeated Gambling Content detection, without an active parked signal | 1 |\n| Hosting one-off detection, with both active scam and parked signals | 0.75 |\n| Repeated scam technology on an actively parked domain, with a tag other than parked or hosting | 0.5 |\n\n### Metadata and attributes\n\n\nMeta fields:\n- `ARank` - Page Rank, 1 to 100,000,000.\n- `QRank` - Tranco traffic rank, 1 to 1,000,000.\n- `Majestic` - Majestic rank, 1 to 1,000,000.\n- `Umbrella` - Umbrella global router traffic rank, 1 to 1,000,000.\n- `CompanyName`, `City`, `Postcode`, `State`, `Country` (ISO 3166-1 alpha-2), `Vertical` (see `VERTICALS=1` index), `PrimaryBusiness` (primary business classification name, or blank).\n- `Telephones[]`, `Emails[]`, `Social[]` - contact details and social presence.\n- `Names[]` - people: `Name`, `Level` (job title), `Email`. Removed when `NOPII=yes`.\n\nAttributes fields:\n- `MJRank`, `MJTLDRank` - Majestic rank and top-level-domain rank.\n- `RefSN`, `RefIP` - referring subnet and IP counts.\n- `Sitemap` - sitemap link count.\n- `GTMTags`, `QubitTags`, `TealiumTags`, `AdobeTags` - tag manager tag counts.\n- `CDimensions`, `CGoals`, `CMetrics` - custom analytics dimension/goal/metric counts.\n- `Followers` - brand social followers, grouped (1000 = 1000+ but under 2000).\n- `ProductCount` - SKU product count.\n- `Employees` - employee count estimate.\n- `PageRank`, `BWRank`, `Tranco`, `BWS` - rank attribute values.\n- `Revenue` - revenue attribute value.\n- `EcommerceCategory` - eCommerce category id.\n- `AIMaturity`, `AIOpenness`, `AIReadiness`, `AIVisibility` - AI scores.\n- `TTFB` - time to first byte.\n- `SourceBytes` - source byte count.\n\nSample response (fields abridged; full sample at `https://api.builtwith.com/samples/domain_api_v22.json`; v26 uses the same shape plus `Meta.company_reg`, `SpendHistory`, `SalesRevenue`, and technology `Id` and `confidence`):\n```json\n{\n  \"Results\": [\n    {\n      \"Lookup\": \"example.com\",\n      \"Result\": {\n        \"Paths\": [\n          {\n            \"Technologies\": [\n              {\n                \"Name\": \"nginx\",\n                \"Id\": 1515864597,\n                \"confidence\": 1,\n                \"Tag\": \"Web Server\",\n                \"Categories\": [\"Web Server\"],\n                \"FirstDetected\": 1700000000000,\n                \"LastDetected\": 1760000000000,\n                \"IsPremium\": \"No\"\n              }\n            ]\n          }\n        ],\n        \"Spend\": 11390,\n        \"SalesRevenue\": 0,\n        \"SpendHistory\": [{ \"D\": 1140042000000, \"S\": 100 }]\n      },\n      \"Meta\": {\n        \"PrimaryBusiness\": \"Travel & Tourism\",\n        \"company_reg\": [{\"type\": \"ABN\", \"number\": \"23232322\"}],\n        \"CompanyName\": \"Example Inc\",\n        \"Country\": \"US\"\n      }\n    }\n  ],\n  \"Errors\": []\n}\n```\n\nUpdated 2026-11-10 from https://api.builtwith.com/llms-full.txt. Set KEY locally. Requests are examples; sending data requests may consume credits. Optional query parameters are disabled until selected."
+      "description": "- Endpoint: `GET /v27/api.{json|xml|csv|xlsx}` - technology and metadata for a domain.\n- Example: `https://api.builtwith.com/v27/api.json?KEY=YOUR_KEY&LOOKUP=example.com`\nDomain API v26 includes `Meta.company_reg`, an array of company registrations with string `type` and `number` fields, for example `\"company_reg\": [{\"type\":\"ABN\",\"number\":\"23232322\"}]`. The array is empty when no registrations are available, including with `NOMETA=yes`. Registration numbers are strings to preserve leading zeros. Company registration metadata is available in JSON and XML.\n\n- Credits: 1 per domain looked up.\n- `v26` includes `Result.SpendHistory` (historic monthly spend as `{D, S}` pairs), per-result `SalesRevenue`, and per-technology `Id`; earlier Domain API versions remain available with their existing response formats and omit `confidence`.\n\n### Parameters\n- `KEY` (required) - your API key.\n- `LOOKUP` (required) - root domain to look up. Multi-lookup: up to 16 domains as CSV, for example `cnn.com,about.com,builtwith.com`.\n- `HIDETEXT` (`yes`) - hide technology description, link, tag and category fields.\n- `HIDEDL` (`yes`) - hide technology description and link fields (keep tag and categories).\n- `LIVEONLY` (`yes`) - only return technologies considered live.\n- `TRUST` (`yes`) - include Trust data, same as an additional Trust API call; uses an additional API credit.\n- `NOMETA` (`yes`) - no meta data (address, names etc.) returned; improves performance.\n- `NOPII` (`yes`) - remove people names/emails. EU and California PII is automatically removed regardless.\n- `NOATTR` (`yes`) - no attributes data returned; improves performance.\n- `IP` (`yes`) - include IP address information when available.\n- `FDRANGE` (`YYYY-MM-DD|YYYY-MM-DD`) - filter technologies by first detected date range.\n- `LDRANGE` (`YYYY-MM-DD|YYYY-MM-DD`) - filter technologies by last detected date range.\n\n### Index lookups (no LOOKUP needed)\n- `GET /v27/api.json?KEY=YOUR_KEY&CATEGORIES=yes` - full technology category index (tags with sub-categories).\n- `GET /v27/api.json?KEY=YOUR_KEY&VERTICALS=1` - list of valid `Vertical` values.\n\n### Response object\nFormat: `Results[ Lookup, Result -> Paths[ Path -> Technologies[Technology] ], Meta, Attributes ], Errors[]`\n\nResult-level fields:\n- `Lookup` - the domain that was looked up.\n- `IsDB` - `True`/`False`/`Misleading`: whether the lookup used the database or visited the site; `Misleading` means a user-generated-content site profile.\n- `Result.Spend` - average monthly USD tech spend based on detected technologies.\n- `Result.SalesRevenue` - estimated monthly USD sales revenue for eCommerce sites (0 for non-eCommerce).\n- `Result.SpendHistory` - array of `{D, S}` (epoch-millisecond date, USD spend) across domain coverage; max 60 periods between first/last indexed.\n- `Meta` - meta data object (below).\n- `Attributes` - attributes object (below).\n- `FirstIndexed` / `LastIndexed` - earliest/most recent index points for the entire domain.\n\nPath fields:\n- `Domain` - the root domain.\n- `Url` - `dd` means path data built from multiple sub-pages (domain-only lookups).\n- `SubDomain` - subdomain of the profile (e.g. `blog` + `disney.com` = blog.disney.com).\n- `FirstIndexed` / `LastIndexed` - earliest/most recent index points for this path.\n\nTechnology fields:\n- `Name` - name of the technology found.\n- `Id` - BuiltWith technology integer identifier (v26).\n- `Parent` - parent technology name (for versions etc.).\n- `Description` - description of the technology.\n- `Link` - link to the technology website.\n- `IsPremium` - is this a paid technology: `yes`, `no`, or `maybe`.\n- `Tag` - base category (see the `CATEGORIES=yes` index).\n- `Categories` - array of sub-categories for the tag.\n- `FirstDetected` / `LastDetected` - dates the technology was first/last detected.\n- `confidence` - lowercase numeric field in every v26 technology record, from 0 to 1 inclusive. JSON uses `\"confidence\": 0.75`; XML uses `<confidence>0.75</confidence>`. CSV/XLSX include a `confidence` column. See the scoring rules below.\n\n### Technology confidence scoring\n\nRecords whose `Tag` is `operations` always have `confidence` of 0.5, overriding all scam/gambling, parked and one-off rules. Tag matching is case-insensitive.\n\nAll other technologies start at 1. Apply these rules in order:\n\n1. If any active technology's `Name` ends with ` scam` or equals `Gambling Content`, set scores to 0 except technologies whose names end with ` scam` or equal `Gambling Content` and records whose `Tag` is `hosting`, `mx`, `parked`, `registrar`, `ns` or `Server`.\n2. If any active technology's `Tag` is `parked`, subtract 0.5 from every score except records tagged `parked` or `hosting`.\n3. If a technology's `FirstDetected` equals its `LastDetected`, subtract 0.25 from that record. This one-off deduction also applies to scam, Gambling Content, parked, hosting and other server records.\n4. Clamp the final score to a minimum of 0. Deductions combine; the resulting score is always between 0 and 1.\n\nName suffix and tag comparisons are case-insensitive. The leading space in ` scam` is required; `Gambling Content` must match the whole name. Active means `LastDetected` is strictly later than the current full database update cutoff, matching `LIVEONLY`. Historical scam, Gambling Content or parked detections do not trigger domain-wide deductions.\n\nScam/gambling and parked signals apply across all paths within each lookup domain, independently for each domain in a batch. Signals are captured before `FDRANGE`, `LDRANGE` or `LIVEONLY` can remove detections. `HIDETEXT` and `HIDEDL` do not change the scores or remove `confidence`.\n\nExamples:\n\n| Technology and domain signals | confidence |\n| --- | --- |\n| Any operations-tagged record, regardless of detection dates or active scam/parked signals | 0.5 |\n| Ordinary repeated detection, no active scam or parked signal | 1 |\n| Ordinary one-off detection, no active scam or parked signal | 0.75 |\n| Ordinary repeated detection on an actively parked domain | 0.5 |\n| Ordinary one-off detection on an actively parked domain | 0.25 |\n| Ordinary detection on a domain with an active scam or Gambling Content technology | 0 |\n| Repeated Gambling Content detection, without an active parked signal | 1 |\n| Hosting one-off detection, with both active scam and parked signals | 0.75 |\n| Repeated scam technology on an actively parked domain, with a tag other than parked or hosting | 0.5 |\n\n### Metadata and attributes\n\n\nMeta fields:\n- `ARank` - Page Rank, 1 to 100,000,000.\n- `QRank` - Tranco traffic rank, 1 to 1,000,000.\n- `Majestic` - Majestic rank, 1 to 1,000,000.\n- `Umbrella` - Umbrella global router traffic rank, 1 to 1,000,000.\n- `CompanyName`, `City`, `Postcode`, `State`, `Country` (ISO 3166-1 alpha-2), `Vertical` (see `VERTICALS=1` index), `PrimaryBusiness` (primary business classification name, or blank).\n- `BusinessModel[]`, `TargetCustomer[]`, `CustomerSize[]` (business classifications, most likely first, each `{Name, Likelihood}` with `Likelihood` from 0 to 100; empty when unclassified).\n- `Telephones[]`, `Emails[]`, `Social[]` - contact details and social presence.\n- `Names[]` - people: `Name`, `Level` (job title), `Email`. Removed when `NOPII=yes`.\n\nAttributes fields:\n- `MJRank`, `MJTLDRank` - Majestic rank and top-level-domain rank.\n- `RefSN`, `RefIP` - referring subnet and IP counts.\n- `Sitemap` - sitemap link count.\n- `GTMTags`, `QubitTags`, `TealiumTags`, `AdobeTags` - tag manager tag counts.\n- `CDimensions`, `CGoals`, `CMetrics` - custom analytics dimension/goal/metric counts.\n- `Followers` - brand social followers, grouped (1000 = 1000+ but under 2000).\n- `ProductCount` - SKU product count.\n- `Employees` - employee count estimate.\n- `PageRank`, `BWRank`, `Tranco`, `BWS` - rank attribute values.\n- `Revenue` - revenue attribute value.\n- `EcommerceCategory` - eCommerce category id.\n- `AIMaturity`, `AIOpenness`, `AIReadiness`, `AIVisibility` - AI scores.\n- `TTFB` - time to first byte.\n- `SourceBytes` - source byte count.\n\nSample response (fields abridged; full sample at `https://api.builtwith.com/samples/domain_api_v22.json`; v26 uses the same shape plus `Meta.company_reg`, `SpendHistory`, `SalesRevenue`, and technology `Id` and `confidence`):\n```json\n{\n  \"Results\": [\n    {\n      \"Lookup\": \"example.com\",\n      \"Result\": {\n        \"Paths\": [\n          {\n            \"Technologies\": [\n              {\n                \"Name\": \"nginx\",\n                \"Id\": 1515864597,\n                \"confidence\": 1,\n                \"Tag\": \"Web Server\",\n                \"Categories\": [\"Web Server\"],\n                \"FirstDetected\": 1700000000000,\n                \"LastDetected\": 1760000000000,\n                \"IsPremium\": \"No\"\n              }\n            ]\n          }\n        ],\n        \"Spend\": 11390,\n        \"SalesRevenue\": 0,\n        \"SpendHistory\": [{ \"D\": 1140042000000, \"S\": 100 }]\n      },\n      \"Meta\": {\n        \"PrimaryBusiness\": \"Travel & Tourism\",\n        \"BusinessModel\": [{\"Name\": \"B2C\", \"Likelihood\": 92}],\n        \"TargetCustomer\": [{\"Name\": \"Consumers\", \"Likelihood\": 88}],\n        \"CustomerSize\": [],\n        \"company_reg\": [{\"type\": \"ABN\", \"number\": \"23232322\"}],\n        \"CompanyName\": \"Example Inc\",\n        \"Country\": \"US\"\n      }\n    }\n  ],\n  \"Errors\": []\n}\n```\n\nUpdated 2026-12-06 from https://api.builtwith.com/llms-full.txt. Set KEY locally for authenticated requests."
     },
     {
       "name": "Financial_API",
@@ -4051,7 +4264,7 @@
     },
     {
       "name": "Lists_API",
-      "description": "- Endpoint: `GET /lists13/api.{json|xml|txt|csv|tsv}` - sites using a technology.\n- Example: `https://api.builtwith.com/lists13/api.json?KEY=YOUR_KEY&TECH=Shopify`\n- Requires a subscription (see WhoAmI `credits.costs.lists_api`).\n\n### Parameters\n- `KEY` (required) - your API key.\n- `TECH` (required) - technology name; replace spaces with dashes, for example `AB-Tasty`. Validate names for free with the Trends API (`/trends/v6/`) before spending credits.\n- `OTHERTECHS` - comma-separated technology names; results must use `TECH` and all technologies in `OTHERTECHS`. Maximum 16, for example `Google-Analytics,Meta-Pixel`.\n- `META` (`yes`) - include meta data (names, titles, social links, addresses, emails, telephone numbers, traffic ranks etc.).\n- `COUNTRY` - filter by TLD extension and/or country address; ISO 3166-1 alpha-2 (except UK); comma for multiple, for example `AU,NZ`.\n- `OFFSET` - next page anchor; use the exact `NextOffset` value from the previous response. `END` means no more results.\n- `SINCE` - live sites using the technology since a time; accepts dates and natural language such as `30 Days Ago` or `Last January`.\n- `ALL` (`yes`) - all sites including historical; cannot be used with `SINCE`.\n- Numeric filters use `number|operator`, where operator is `EQ`, `LT`, `LTE`, `GT`, or `GTE`; if omitted, `GTE` is used. Multiple attribute filters are combined with AND.\n- `SPEND` - monthly technology spend, for example `100|GT`.\n- `REVENUE` - estimated sales revenue for eCommerce sites.\n- `SKU` - unique product count found on the eCommerce portion of the site.\n- `FOLLOWERS` - social follower count.\n- `EMPLOYEES` - employee count.\n- `SITEMAP` - sitemap URL count.\n- `PAGERANK` - Page Rank Top 100m traffic rank.\n- `BWRANK` - BuiltWith rank.\n- `TRANCO` - Tranco Top 1m traffic rank.\n- `MAJESTIC` - Majestic Top 1m link rank.\n- `BWS` - BuiltWith site ranking attribute.\n- `ECAT` - eCommerce category id, for example `12|EQ`.\n- `AIM`, `AIO`, `AIR`, `AIV` - AI maturity, openness, readiness, and visibility scores.\n- Example filtered request: `https://api.builtwith.com/lists13/api.json?KEY=YOUR_KEY&TECH=Shopify&REVENUE=100000|GT&SPEND=100|GTE&COUNTRY=US`\n\n### Response\nTop level: `NextOffset` (pass as `OFFSET` for the next page; `END` when finished), `Results[]`, and potentially `Errors[]`.\n\nResult fields:\n- `D` - a website that matches the query.\n- `LOS` - array of locations on the site where the technology was detected recently.\n- `FD` / `LD` - epoch seconds the technology was first/last detected.\n- `S` - monthly technology spend average in USD.\n- `SKU` - unique product count on the eCommerce portion of the site.\n- `R` - estimated sales revenue for eCommerce sites.\n- `F` - social followers.\n- `E` - employee count.\n- `A` - Page Rank Top 100m traffic rank.\n- `Q` - Tranco Top 1m traffic rank.\n- `M` - Majestic Top 1m link rank.\n- `U` - Umbrella Top 1m traffic rank.\n- `META` - meta object, supplied when `META=yes`: `CompanyName`, `City`, `Postcode`, `State`, `Country`, `Vertical`, `PrimaryBusiness` (classification name), `Telephones[]`, `Emails[]`, `Social[]`, `Titles[]`.\n\nSample response (`https://api.builtwith.com/samples/list_api_v12.json`):\n```json\n{\n  \"NextOffset\": \"opaque-next-offset\",\n  \"Results\": [\n    {\n      \"D\": \"example-shop.com\",\n      \"FI\": 1725494400,\n      \"LI\": 1767657600,\n      \"Country\": \"US\"\n    }\n  ]\n}\n```\n\nUpdated 2026-11-10 from https://api.builtwith.com/llms-full.txt. Set KEY locally. Requests are examples; sending data requests may consume credits. Optional query parameters are disabled until selected."
+      "description": "- Endpoint: `GET /lists14/api.{json|xml|txt|csv|tsv}` - sites using a technology.\n- Example: `https://api.builtwith.com/lists14/api.json?KEY=YOUR_KEY&TECH=Shopify`\n- Requires a subscription (see WhoAmI `credits.costs.lists_api`).\n\n### Parameters\n- `KEY` (required) - your API key.\n- `TECH` (required) - technology name; replace spaces with dashes, for example `AB-Tasty`. Validate names for free with the Trends API (`/trends/v6/`) before spending credits.\n- `OTHERTECHS` - comma-separated technology names; results must use `TECH` and all technologies in `OTHERTECHS`. Maximum 16, for example `Google-Analytics,Meta-Pixel`.\n- `META` (`yes`) - include meta data (names, titles, social links, addresses, emails, telephone numbers, traffic ranks etc.).\n- `COUNTRY` - filter by TLD extension and/or country address; ISO 3166-1 alpha-2 (except UK); comma for multiple, for example `AU,NZ`.\n- `OFFSET` - next page anchor; use the exact `NextOffset` value from the previous response. `END` means no more results.\n- `SINCE` - live sites using the technology since a time; accepts dates and natural language such as `30 Days Ago` or `Last January`.\n- `ALL` (`yes`) - all sites including historical; cannot be used with `SINCE`.\n- Numeric filters use `number|operator`, where operator is `EQ`, `LT`, `LTE`, `GT`, or `GTE`; if omitted, `GTE` is used. Multiple attribute filters are combined with AND.\n- `SPEND` - monthly technology spend, for example `100|GT`.\n- `REVENUE` - estimated sales revenue for eCommerce sites.\n- `SKU` - unique product count found on the eCommerce portion of the site.\n- `FOLLOWERS` - social follower count.\n- `EMPLOYEES` - employee count.\n- `SITEMAP` - sitemap URL count.\n- `PAGERANK` - Page Rank Top 100m traffic rank.\n- `BWRANK` - BuiltWith rank.\n- `TRANCO` - Tranco Top 1m traffic rank.\n- `MAJESTIC` - Majestic Top 1m link rank.\n- `BWS` - BuiltWith site ranking attribute.\n- `AIM`, `AIO`, `AIR`, `AIV` - AI maturity, openness, readiness, and visibility scores.\n- `ECOMMERCE_CATEGORY` - what an eCommerce site sells, by name with dashes for spaces, for example `Health-Beauty`. Valid names: `GET /lists14/api.json?ECOMMERCE_CATEGORIES=yes`.\n- `PRIMARY_BUSINESS` - primary business name with dashes for spaces, for example `Accounting-Tax`; comma-separate to match any. Valid names: `GET /lists14/api.json?PRIMARY_BUSINESSES=yes`.\n- `BUSINESS_MODEL` - `B2B`, `B2C`, `D2C`, `B2G`, `C2C`, `C2B`, `Nonprofit`, `Government` or `Personal`; comma-separate to match any.\n- `TARGET_CUSTOMER` - `Consumers`, `Government`, `Educational-Institutions`, `Nonprofits`, `Manufacturers`, `Retailers`, `Wholesalers`, `Distributors`, `Professional-Service-Providers`, `Independent-Professionals`, `Developers`, `Agencies` or `Businesses`.\n- `CUSTOMER_SIZE` - `Small-Business`, `Mid-Market` or `Large-Enterprise`.\n- `PRIMARY_BUSINESS`, `BUSINESS_MODEL`, `TARGET_CUSTOMER` and `CUSTOMER_SIZE` are combined with AND. Pages can hold fewer or more results than usual, or none, when they are used; keep following `NextOffset` until `END`.\n- Example filtered request: `https://api.builtwith.com/lists14/api.json?KEY=YOUR_KEY&TECH=Shopify&REVENUE=100000|GT&SPEND=100|GTE&COUNTRY=US`\n\n### Response\nTop level: `NextOffset` (pass as `OFFSET` for the next page; `END` when finished), `Results[]`, and potentially `Errors[]`.\n\nResult fields:\n- `D` - a website that matches the query.\n- `LOS` - array of locations on the site where the technology was detected recently.\n- `FD` / `LD` - epoch seconds the technology was first/last detected.\n- `S` - monthly technology spend average in USD.\n- `SKU` - unique product count on the eCommerce portion of the site.\n- `R` - estimated sales revenue for eCommerce sites.\n- `F` - social followers.\n- `E` - employee count.\n- `A` - Page Rank Top 100m traffic rank.\n- `Q` - Tranco Top 1m traffic rank.\n- `M` - Majestic Top 1m link rank.\n- `U` - Umbrella Top 1m traffic rank.\n- `META` - meta object, supplied when `META=yes`: `CompanyName`, `City`, `Postcode`, `State`, `Country`, `Vertical`, `PrimaryBusiness` (classification name), `BusinessModel[]`, `TargetCustomer[]`, `CustomerSize[]` (business classifications, most likely first, each `{Name, Likelihood}` with `Likelihood` from 0 to 100; empty when unclassified), `EcommerceCategory` (category name), `AIMaturity`, `AIOpenness`, `AIReadiness`, `AIVisibility`, `BWRank`, `Sitemap`, `company_reg[]` (`{type, number}`), `Telephones[]`, `Emails[]`, `Social[]`, `Titles[]`.\n\nSample response (`https://api.builtwith.com/samples/list_api_v12.json`):\n```json\n{\n  \"NextOffset\": \"opaque-next-offset\",\n  \"Results\": [\n    {\n      \"D\": \"example-shop.com\",\n      \"FI\": 1725494400,\n      \"LI\": 1767657600,\n      \"Country\": \"US\"\n    }\n  ]\n}\n```\n\nUpdated 2026-12-06 from https://api.builtwith.com/llms-full.txt. Set KEY locally for authenticated requests."
     },
     {
       "name": "MCP_Categories_API",
@@ -4119,7 +4332,7 @@
     },
     {
       "name": "WhoAmI_API",
-      "description": "- Endpoint: `GET /whoamiv1/api.json?KEY=YOUR_KEY`\n- Credits: no API credits used.\n- Purpose: discover account limits, credit costs, privacy flags, max batch sizes, supported formats, and endpoint inventory.\n- Important fields:\n  - `account.email`, `account.plan`, `account.plan_expiry`.\n  - `account.max_batch_size.domain_lookup`: max domains in normal Domain API lookup batches (currently 16).\n  - `account.max_batch_size.domain_bulk_submit`: max domains in Bulk Domain API jobs (currently 5000).\n  - `rate_limits`: current requests-per-second and concurrency guidance.\n  - `credits.purchased`, `credits.used`, `credits.remaining` and `credits.costs`: per-endpoint credit cost hints.\n  - `privacy.pii_allowed`, `privacy.default_privacy_mode`, `privacy.flags_supported` (such as `NOPII`).\n  - `endpoints.supported_formats` and `endpoints.operations`: machine-readable endpoint inventory with parameters.\n\nExample response shape:\n```json\n{\n  \"account\": {\n    \"email\": \"user@example.com\",\n    \"plan\": \"pro\",\n    \"plan_expiry\": \"2026-12-31T00:00:00Z\",\n    \"max_batch_size\": {\n      \"domain_lookup\": 16,\n      \"vat_lookup\": 16,\n      \"domain_bulk_submit\": 5000\n    }\n  },\n  \"rate_limits\": {\n    \"requests_per_second\": 10,\n    \"concurrency\": 8\n  },\n  \"credits\": {\n    \"purchased\": 200000,\n    \"used\": 1234,\n    \"remaining\": 198766,\n    \"costs\": {\n      \"domain_api_lookup\": 1,\n      \"vat_api_lookup\": 1,\n      \"free_api_lookup\": 0,\n      \"lists_api\": \"requires_subscription\"\n    }\n  },\n  \"privacy\": {\n    \"pii_allowed\": true,\n    \"default_privacy_mode\": \"pii\",\n    \"flags_supported\": [\"NOPII\"]\n  },\n  \"endpoints\": {\n    \"base_url\": \"https://api.builtwith.com\",\n    \"supported_formats\": [\"json\", \"xml\", \"csv\", \"tsv\", \"txt\"],\n    \"operations\": [\n      { \"id\": \"domain.lookup\", \"method\": \"GET\", \"path\": \"/v26/api.json\" }\n    ]\n  }\n}\n```\n\nUpdated 2026-11-10 from https://api.builtwith.com/llms-full.txt. Set KEY locally. Requests are examples; sending data requests may consume credits. Optional query parameters are disabled until selected."
+      "description": "- Endpoint: `GET /whoamiv1/api.json?KEY=YOUR_KEY`\n- Credits: no API credits used.\n- Purpose: discover account limits, credit costs, privacy flags, max batch sizes, supported formats, and endpoint inventory.\n- Important fields:\n  - `account.email`, `account.plan`, `account.plan_expiry`.\n  - `account.max_batch_size.domain_lookup`: max domains in normal Domain API lookup batches (currently 16).\n  - `account.max_batch_size.domain_bulk_submit`: max domains in Bulk Domain API jobs (currently 5000).\n  - `rate_limits`: current requests-per-second and concurrency guidance.\n  - `credits.purchased`, `credits.used`, `credits.remaining` and `credits.costs`: per-endpoint credit cost hints.\n  - `privacy.pii_allowed`, `privacy.default_privacy_mode`, `privacy.flags_supported` (such as `NOPII`).\n  - `endpoints.supported_formats` and `endpoints.operations`: machine-readable endpoint inventory with parameters.\n\nExample response shape:\n```json\n{\n  \"account\": {\n    \"email\": \"user@example.com\",\n    \"plan\": \"pro\",\n    \"plan_expiry\": \"2026-12-31T00:00:00Z\",\n    \"max_batch_size\": {\n      \"domain_lookup\": 16,\n      \"vat_lookup\": 16,\n      \"domain_bulk_submit\": 5000\n    }\n  },\n  \"rate_limits\": {\n    \"requests_per_second\": 10,\n    \"concurrency\": 8\n  },\n  \"credits\": {\n    \"purchased\": 200000,\n    \"used\": 1234,\n    \"remaining\": 198766,\n    \"costs\": {\n      \"domain_api_lookup\": 1,\n      \"vat_api_lookup\": 1,\n      \"free_api_lookup\": 0,\n      \"lists_api\": \"requires_subscription\"\n    }\n  },\n  \"privacy\": {\n    \"pii_allowed\": true,\n    \"default_privacy_mode\": \"pii\",\n    \"flags_supported\": [\"NOPII\"]\n  },\n  \"endpoints\": {\n    \"base_url\": \"https://api.builtwith.com\",\n    \"supported_formats\": [\"json\", \"xml\", \"csv\", \"tsv\", \"txt\"],\n    \"operations\": [\n      { \"id\": \"domain.lookup\", \"method\": \"GET\", \"path\": \"/v27/api.json\" }\n    ]\n  }\n}\n```\n\nUpdated 2026-11-10 from https://api.builtwith.com/llms-full.txt. Set KEY locally. Requests are examples; sending data requests may consume credits. Optional query parameters are disabled until selected."
     }
   ],
   "paths": {
@@ -4127,7 +4340,7 @@
       "post": {
         "operationId": "post_agent_auth_start",
         "summary": "Start Device Authorization",
-        "description": "Allows an AI agent to obtain a temporary `bw-` prefixed API token without asking the user to paste an API key.\n\n1. Start:\n   - `POST https://api.builtwith.com/agent-auth/start`\n   - No body and no API key required.\n\nResponse:\n```json\n{\n  \"device_code\": \"11c3dd0e3a014816a5c62a04b0f00097\",\n  \"verification_uri\": \"https://api.builtwith.com/device-auth?code=11c3dd0e3a014816a5c62a04b0f00097\",\n  \"expires_in\": 900,\n  \"interval\": 5\n}\n```\n\n2. Send the user to `verification_uri` in a browser where they can log in to BuiltWith and approve access.\n3. Poll:\n   - `POST https://api.builtwith.com/agent-auth/token`\n   - Body: `{\"device_code\":\"<device_code>\"}`\n   - Poll no faster than `interval` seconds.\n\nToken responses:\n```json\n{\"error\":\"authorization_pending\"}\n{\"access_token\":\"bw-...\",\"token_type\":\"bearer\",\"expires_in\":86400}\n{\"error\":\"access_denied\"}\n{\"error\":\"expired_token\"}\n```\n\nDenied and expired responses use HTTP 400. Always parse the response body even on 4xx.\n\nUse approved tokens as `KEY=bw-...` on REST endpoints:\n```text\nhttps://api.builtwith.com/v26/api.json?KEY={{KEY}}&LOOKUP=example.com\n```\n\nUpdated 2026-11-10 from https://api.builtwith.com/llms-full.txt. Set KEY locally. Requests are examples; sending data requests may consume credits. Optional query parameters are disabled until selected.",
+        "description": "Allows an AI agent to obtain a temporary `bw-` prefixed API token without asking the user to paste an API key.\n\n1. Start:\n   - `POST https://api.builtwith.com/agent-auth/start`\n   - No body and no API key required.\n\nResponse:\n```json\n{\n  \"device_code\": \"11c3dd0e3a014816a5c62a04b0f00097\",\n  \"verification_uri\": \"https://api.builtwith.com/device-auth?code=11c3dd0e3a014816a5c62a04b0f00097\",\n  \"expires_in\": 900,\n  \"interval\": 5\n}\n```\n\n2. Send the user to `verification_uri` in a browser where they can log in to BuiltWith and approve access.\n3. Poll:\n   - `POST https://api.builtwith.com/agent-auth/token`\n   - Body: `{\"device_code\":\"<device_code>\"}`\n   - Poll no faster than `interval` seconds.\n\nToken responses:\n```json\n{\"error\":\"authorization_pending\"}\n{\"access_token\":\"bw-...\",\"token_type\":\"bearer\",\"expires_in\":86400}\n{\"error\":\"access_denied\"}\n{\"error\":\"expired_token\"}\n```\n\nDenied and expired responses use HTTP 400. Always parse the response body even on 4xx.\n\nUse approved tokens as `KEY=bw-...` on REST endpoints:\n```text\nhttps://api.builtwith.com/v27/api.json?KEY={{KEY}}&LOOKUP=example.com\n```\n\nUpdated 2026-11-10 from https://api.builtwith.com/llms-full.txt. Set KEY locally. Requests are examples; sending data requests may consume credits. Optional query parameters are disabled until selected.",
         "tags": [
           "Agent_Authorization_API"
         ],
@@ -4772,9 +4985,9 @@
         }
       }
     },
-    "/v26/api.json": {
+    "/v27/api.json": {
       "get": {
-        "operationId": "get_v26_api_json",
+        "operationId": "get_v27_api_json",
         "summary": "Get Single Domain",
         "description": "LOOKUP returns domain results. CATEGORIES=yes and VERTICALS=1 return indexes instead; LOOKUP is omitted for those requests. Gets a single Domain lookup result. Output is JSON representation similar to Detailed Web Lookups - [https://builtwith.com/detailed/wayfair.com](https://builtwith.com/detailed/wayfair.com)",
         "tags": [
@@ -4961,6 +5174,19 @@
                       },
                       "Meta": {
                         "PrimaryBusiness": "Retail",
+                        "BusinessModel": [
+                          {
+                            "Name": "B2C",
+                            "Likelihood": 92
+                          }
+                        ],
+                        "TargetCustomer": [
+                          {
+                            "Name": "Consumers",
+                            "Likelihood": 87
+                          }
+                        ],
+                        "CustomerSize": [],
                         "company_reg": [
                           {
                             "type": "VAT",
@@ -4986,9 +5212,9 @@
         }
       }
     },
-    "/v26/api.xml": {
+    "/v27/api.xml": {
       "get": {
-        "operationId": "get_v26_api_xml",
+        "operationId": "get_v27_api_xml",
         "summary": "Get Single Domain (XML)",
         "description": "LOOKUP returns domain results. CATEGORIES=yes and VERTICALS=1 return indexes instead; LOOKUP is omitted for those requests. Gets a single Domain lookup result. Output is JSON representation similar to Detailed Web Lookups - [https://builtwith.com/detailed/wayfair.com](https://builtwith.com/detailed/wayfair.com)",
         "tags": [
@@ -5023,9 +5249,9 @@
         }
       }
     },
-    "/v26/api.csv": {
+    "/v27/api.csv": {
       "get": {
-        "operationId": "get_v26_api_csv",
+        "operationId": "get_v27_api_csv",
         "summary": "Get Single Domain (CSV)",
         "description": "LOOKUP returns domain results. CATEGORIES=yes and VERTICALS=1 return indexes instead; LOOKUP is omitted for those requests. Gets a single Domain lookup result. Output is JSON representation similar to Detailed Web Lookups - [https://builtwith.com/detailed/wayfair.com](https://builtwith.com/detailed/wayfair.com)",
         "tags": [
@@ -5060,9 +5286,9 @@
         }
       }
     },
-    "/v26/api.xlsx": {
+    "/v27/api.xlsx": {
       "get": {
-        "operationId": "get_v26_api_xlsx",
+        "operationId": "get_v27_api_xlsx",
         "summary": "Get Single Domain (XLSX)",
         "description": "LOOKUP returns domain results. CATEGORIES=yes and VERTICALS=1 return indexes instead; LOOKUP is omitted for those requests. Gets a single Domain lookup result. Output is JSON representation similar to Detailed Web Lookups - [https://builtwith.com/detailed/wayfair.com](https://builtwith.com/detailed/wayfair.com)",
         "tags": [
@@ -5385,11 +5611,11 @@
         }
       }
     },
-    "/lists13/api.json": {
+    "/lists14/api.json": {
       "get": {
-        "operationId": "get_lists13_api_json",
+        "operationId": "get_lists14_api_json",
         "summary": "Get Technology Customer List",
-        "description": "Gets the list of all sites using Shopify currently.",
+        "description": "Request sites using TECH. Follow NextOffset through empty pages until END. Omit TECH and credentials for the ecommerce category or primary business reference lookup.",
         "tags": [
           "Lists_API"
         ],
@@ -5397,11 +5623,12 @@
           {
             "name": "TECH",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
             },
-            "example": "Shopify"
+            "example": "Shopify",
+            "description": "Required for a technology list."
           },
           {
             "name": "OFFSET",
@@ -5560,16 +5787,6 @@
             "example": "1|GTE"
           },
           {
-            "name": "ECAT",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Optional numeric attribute filter.",
-            "example": "1|GTE"
-          },
-          {
             "name": "AIM",
             "in": "query",
             "required": false,
@@ -5617,6 +5834,80 @@
               "type": "string"
             },
             "example": "Google-Analytics,Meta-Pixel"
+          },
+          {
+            "name": "ECOMMERCE_CATEGORY",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Health-Beauty",
+            "required": false,
+            "description": "Ecommerce category",
+            "in": "query"
+          },
+          {
+            "name": "PRIMARY_BUSINESS",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Accounting-Tax",
+            "required": false,
+            "description": "Primary business",
+            "in": "query"
+          },
+          {
+            "name": "BUSINESS_MODEL",
+            "schema": {
+              "type": "string"
+            },
+            "example": "B2B",
+            "required": false,
+            "description": "Business model",
+            "in": "query"
+          },
+          {
+            "name": "TARGET_CUSTOMER",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Retailers",
+            "required": false,
+            "description": "Target customer",
+            "in": "query"
+          },
+          {
+            "name": "CUSTOMER_SIZE",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Mid-Market",
+            "required": false,
+            "description": "Customer size",
+            "in": "query"
+          },
+          {
+            "name": "ECOMMERCE_CATEGORIES",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "yes"
+              ]
+            },
+            "required": false,
+            "description": "List ecommerce categories and their filter IDs.",
+            "in": "query"
+          },
+          {
+            "name": "PRIMARY_BUSINESSES",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "yes"
+              ]
+            },
+            "required": false,
+            "description": "List primary businesses and their filter IDs.",
+            "in": "query"
           }
         ],
         "responses": {
@@ -5625,7 +5916,17 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Lists_APIResponse"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ListsApiResponse"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ListFilterValue"
+                      }
+                    }
+                  ]
                 },
                 "example": {
                   "NextOffset": "END",
@@ -5639,8 +5940,29 @@
                       "META": {
                         "CompanyName": "Example Shop",
                         "PrimaryBusiness": "Retail",
+                        "BusinessModel": [
+                          {
+                            "Name": "B2B",
+                            "Likelihood": 90
+                          }
+                        ],
+                        "TargetCustomer": [
+                          {
+                            "Name": "Consumers",
+                            "Likelihood": 87
+                          }
+                        ],
+                        "CustomerSize": [],
                         "Titles": [
                           "Example role"
+                        ],
+                        "EcommerceCategory": "Health & Beauty",
+                        "BWRank": 30,
+                        "company_reg": [
+                          {
+                            "type": "VAT",
+                            "number": "00123"
+                          }
                         ]
                       }
                     }
@@ -5652,14 +5974,23 @@
           "default": {
             "description": "Error response. Non-200 responses and server-level failures may not contain a JSON body."
           }
-        }
+        },
+        "security": [
+          {
+            "ApiAuthorization": []
+          },
+          {
+            "QueryKey": []
+          },
+          {}
+        ]
       }
     },
-    "/lists13/api.xml": {
+    "/lists14/api.xml": {
       "get": {
-        "operationId": "get_lists13_api_xml",
+        "operationId": "get_lists14_api_xml",
         "summary": "Get Technology Customer List (XML)",
-        "description": "Gets the list of all sites using Shopify currently.",
+        "description": "Request sites using TECH. Follow NextOffset through empty pages until END. Omit TECH and credentials for the ecommerce category or primary business reference lookup.",
         "tags": [
           "Lists_API"
         ],
@@ -5667,11 +5998,12 @@
           {
             "name": "TECH",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
             },
-            "example": "Shopify"
+            "example": "Shopify",
+            "description": "Required for a technology list."
           },
           {
             "name": "OFFSET",
@@ -5681,6 +6013,80 @@
               "type": "string"
             },
             "description": "Use previous NextOffset; stop at END."
+          },
+          {
+            "name": "ECOMMERCE_CATEGORY",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Health-Beauty",
+            "required": false,
+            "description": "Ecommerce category",
+            "in": "query"
+          },
+          {
+            "name": "PRIMARY_BUSINESS",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Accounting-Tax",
+            "required": false,
+            "description": "Primary business",
+            "in": "query"
+          },
+          {
+            "name": "BUSINESS_MODEL",
+            "schema": {
+              "type": "string"
+            },
+            "example": "B2B",
+            "required": false,
+            "description": "Business model",
+            "in": "query"
+          },
+          {
+            "name": "TARGET_CUSTOMER",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Retailers",
+            "required": false,
+            "description": "Target customer",
+            "in": "query"
+          },
+          {
+            "name": "CUSTOMER_SIZE",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Mid-Market",
+            "required": false,
+            "description": "Customer size",
+            "in": "query"
+          },
+          {
+            "name": "ECOMMERCE_CATEGORIES",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "yes"
+              ]
+            },
+            "required": false,
+            "description": "List ecommerce categories and their filter IDs.",
+            "in": "query"
+          },
+          {
+            "name": "PRIMARY_BUSINESSES",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "yes"
+              ]
+            },
+            "required": false,
+            "description": "List primary businesses and their filter IDs.",
+            "in": "query"
           }
         ],
         "responses": {
@@ -5697,14 +6103,23 @@
           "default": {
             "description": "Error response. Non-200 responses and server-level failures may not contain a JSON body."
           }
-        }
+        },
+        "security": [
+          {
+            "ApiAuthorization": []
+          },
+          {
+            "QueryKey": []
+          },
+          {}
+        ]
       }
     },
-    "/lists13/api.txt": {
+    "/lists14/api.txt": {
       "get": {
-        "operationId": "get_lists13_api_txt",
+        "operationId": "get_lists14_api_txt",
         "summary": "Get Technology Customer List (TXT)",
-        "description": "Gets the list of all sites using Shopify currently.",
+        "description": "Request sites using TECH. Follow NextOffset through empty pages until END.",
         "tags": [
           "Lists_API"
         ],
@@ -5726,6 +6141,56 @@
               "type": "string"
             },
             "description": "Use previous NextOffset; stop at END."
+          },
+          {
+            "name": "ECOMMERCE_CATEGORY",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Health-Beauty",
+            "required": false,
+            "description": "Ecommerce category",
+            "in": "query"
+          },
+          {
+            "name": "PRIMARY_BUSINESS",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Accounting-Tax",
+            "required": false,
+            "description": "Primary business",
+            "in": "query"
+          },
+          {
+            "name": "BUSINESS_MODEL",
+            "schema": {
+              "type": "string"
+            },
+            "example": "B2B",
+            "required": false,
+            "description": "Business model",
+            "in": "query"
+          },
+          {
+            "name": "TARGET_CUSTOMER",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Retailers",
+            "required": false,
+            "description": "Target customer",
+            "in": "query"
+          },
+          {
+            "name": "CUSTOMER_SIZE",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Mid-Market",
+            "required": false,
+            "description": "Customer size",
+            "in": "query"
           }
         ],
         "responses": {
@@ -5745,11 +6210,11 @@
         }
       }
     },
-    "/lists13/api.csv": {
+    "/lists14/api.csv": {
       "get": {
-        "operationId": "get_lists13_api_csv",
+        "operationId": "get_lists14_api_csv",
         "summary": "Get Technology Customer List (CSV)",
-        "description": "Gets the list of all sites using Shopify currently.",
+        "description": "Request sites using TECH. Follow NextOffset through empty pages until END.",
         "tags": [
           "Lists_API"
         ],
@@ -5771,6 +6236,56 @@
               "type": "string"
             },
             "description": "Use previous NextOffset; stop at END."
+          },
+          {
+            "name": "ECOMMERCE_CATEGORY",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Health-Beauty",
+            "required": false,
+            "description": "Ecommerce category",
+            "in": "query"
+          },
+          {
+            "name": "PRIMARY_BUSINESS",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Accounting-Tax",
+            "required": false,
+            "description": "Primary business",
+            "in": "query"
+          },
+          {
+            "name": "BUSINESS_MODEL",
+            "schema": {
+              "type": "string"
+            },
+            "example": "B2B",
+            "required": false,
+            "description": "Business model",
+            "in": "query"
+          },
+          {
+            "name": "TARGET_CUSTOMER",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Retailers",
+            "required": false,
+            "description": "Target customer",
+            "in": "query"
+          },
+          {
+            "name": "CUSTOMER_SIZE",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Mid-Market",
+            "required": false,
+            "description": "Customer size",
+            "in": "query"
           }
         ],
         "responses": {
@@ -5790,11 +6305,11 @@
         }
       }
     },
-    "/lists13/api.tsv": {
+    "/lists14/api.tsv": {
       "get": {
-        "operationId": "get_lists13_api_tsv",
+        "operationId": "get_lists14_api_tsv",
         "summary": "Get Technology Customer List (TSV)",
-        "description": "Gets the list of all sites using Shopify currently.",
+        "description": "Request sites using TECH. Follow NextOffset through empty pages until END.",
         "tags": [
           "Lists_API"
         ],
@@ -5816,6 +6331,56 @@
               "type": "string"
             },
             "description": "Use previous NextOffset; stop at END."
+          },
+          {
+            "name": "ECOMMERCE_CATEGORY",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Health-Beauty",
+            "required": false,
+            "description": "Ecommerce category",
+            "in": "query"
+          },
+          {
+            "name": "PRIMARY_BUSINESS",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Accounting-Tax",
+            "required": false,
+            "description": "Primary business",
+            "in": "query"
+          },
+          {
+            "name": "BUSINESS_MODEL",
+            "schema": {
+              "type": "string"
+            },
+            "example": "B2B",
+            "required": false,
+            "description": "Business model",
+            "in": "query"
+          },
+          {
+            "name": "TARGET_CUSTOMER",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Retailers",
+            "required": false,
+            "description": "Target customer",
+            "in": "query"
+          },
+          {
+            "name": "CUSTOMER_SIZE",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Mid-Market",
+            "required": false,
+            "description": "Customer size",
+            "in": "query"
           }
         ],
         "responses": {

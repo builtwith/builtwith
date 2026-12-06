@@ -1,7 +1,7 @@
 {
   "versions": {
-    "domain": "/v26/api.",
-    "lists": "/lists13/api.",
+    "domain": "/v27/api.",
+    "lists": "/lists14/api.",
     "relationships": "/rv5/api.",
     "trust": "/trustv2/api.",
     "registry": "/mcp2/api."

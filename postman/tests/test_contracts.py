@@ -80,8 +80,8 @@ class Contracts(unittest.TestCase):
                 if not same:self.assertEqual(remote.call_args_list[2].args[2],'PATCH')
 
     def test_domain_version_does_not_confuse_vector_or_trends(self):
-        text='/v26/api.json /vector/v99/api.json /trends/v99/api.json /lists13/api.json /rv5/api.json /trustv2/api.json /mcp2/api.json'
-        self.assertEqual(manage.versions(text)['domain'],'/v26/api.')
+        text='/v27/api.json /vector/v99/api.json /trends/v99/api.json /lists14/api.json /rv5/api.json /trustv2/api.json /mcp2/api.json'
+        self.assertEqual(manage.versions(text)['domain'],'/v27/api.')
 
 
 if __name__=='__main__':unittest.main()

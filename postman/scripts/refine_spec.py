@@ -43,15 +43,18 @@ def build():
         schemas[n]['description'] = ('Reviewed server wire model: ' + server[n]['source'] + '#' + server[n]['class']) if n in server else 'Reviewed BuiltWith C# SDK model: ' + n
     schemas['DomainApiResponse']['properties']['Errors'] = array('ApiError')
     schemas['DomainApiResponse']['properties']['Trust'] = array('DomainTrust')
-    schemas['DomainTechnology']['properties']['confidence'] = {'type': 'number', 'minimum': 0, 'maximum': 1, 'description': 'v26 confidence; retained even when text fields are hidden.'}
+    schemas['DomainTechnology']['properties']['confidence'] = {'type': 'number', 'minimum': 0, 'maximum': 1, 'description': 'Technology detection confidence, retained even when text fields are hidden.'}
     schemas['DomainTechnology']['required'] = ['confidence']
-    # Bulk remains v23: clone its Domain graph without imposing v26 confidence.
+    schemas['BusinessProperty']['properties']['Likelihood'].update(minimum=0, maximum=100)
+    # Bulk uses its own Domain response without ranked business classifications.
     domain_names = [n for n in schemas if n.startswith('Domain')]
     for n in domain_names:
         raw = json.dumps(schemas[n])
         for target in domain_names:
             raw = raw.replace('#/components/schemas/'+target+'"', '#/components/schemas/Bulk'+target+'"')
         schemas['Bulk'+n] = json.loads(raw)
+    for field in ('BusinessModel', 'TargetCustomer', 'CustomerSize'):
+        schemas['BulkDomainMeta']['properties'].pop(field, None)
     schemas['BulkDomainTechnology'].pop('required', None)
     schemas['DomainCompanyRegistration']['properties']['number'] = {'type': 'string', 'description': 'Registration numbers remain strings to preserve leading zeros.'}
     schemas['RelationshipsApiResponse']['properties']['page']['minimum'] = 1
@@ -62,6 +65,11 @@ def build():
     # Ask uses the list result attributes but omits LOS (server ask/v1 inherits list/v12).
     schemas['AskResult'] = copy.deepcopy(schemas['ListResult'])
     schemas['AskResult']['properties'].pop('LOS', None)
+    schemas['AskMetadata'] = copy.deepcopy(schemas['ListMetadata'])
+    for field in ('BusinessModel', 'TargetCustomer', 'CustomerSize', 'EcommerceCategory', 'AIMaturity', 'AIOpenness',
+                  'AIReadiness', 'AIVisibility', 'BWRank', 'Sitemap', 'company_reg'):
+        schemas['AskMetadata']['properties'].pop(field, None)
+    schemas['AskResult']['properties']['META'] = ref('AskMetadata')
     schemas['AskResult']['description'] = 'Ask result attributes from the Lists model; Ask omits LOS.'
     schemas['ApiError']['properties']['Lookup'] = {'type':['string','null']}
     schemas['McpRegistryV2Endpoint']['properties']['Overview'] = {'type':['object','null'],'additionalProperties':True,'description':'Full remote MCP discovery object, including instructions, protocolVersion, serverInfo and capabilities. Extensions are preserved.'}
@@ -89,7 +97,7 @@ def build():
     }
     schemas.update(roots)
     spec['components']['schemas'] = schemas
-    spec['info']['version'] = '2026.11.10.1'
+    spec['info']['version'] = '2026.12.06.1'
     spec['info']['description'] = 'Current BuiltWith REST contracts, refined from reviewed server serialization and maintained C# SDK models. Optional fields may be omitted. Response objects allow additional fields for forward compatibility. Financial/social source-specific payloads and remote MCP Overview extensions remain intentionally open. Maintained with the collections at https://github.com/builtwith/builtwith/tree/main/postman.'
     for path, methods in spec['paths'].items():
         for method, op in methods.items():
@@ -98,7 +106,9 @@ def build():
                 for media in response.get('content',{}).values():
                     media.pop('example',None) # old captured responses aren't authoritative model definitions
             media = op['responses']['200'].get('content',{}).get('application/json')
-            if path == '/v26/api.json':media['schema'] = {'anyOf':[ref('DomainApiResponse'),array('DomainCategory'),{'type':'array','items':{'type':'string'}}]}
+            if path == '/v27/api.json':media['schema'] = {'anyOf':[ref('DomainApiResponse'),array('DomainCategory'),{'type':'array','items':{'type':'string'}}]}
+            if path == '/lists14/api.json':
+                media['schema'] = {'anyOf': [ref('ListsApiResponse'), array('ListFilterValue')]}
             if path == '/tag1/api.json':
                 media['schema'] = roots['Tags_APIResponse']
                 op['security'] = [{'ApiAuthorization':[]},{'QueryKey':[]},{}]

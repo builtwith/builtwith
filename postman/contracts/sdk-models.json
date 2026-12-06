@@ -5,11 +5,11 @@
     "BuiltWith/Models/AskApi.cs": "532b99bb7a6a140cd723fc87b6913128e1db82b658bbe98d78b38f0633525eea",
     "BuiltWith/Models/ChangeApi.cs": "99d417c20638e172ed016dbfb25f0e5267455968cca9c40c5fcf73ff7abc3742",
     "BuiltWith/Models/CompanyToUrlApi.cs": "4bf8bbbeb0912137f372b1bcc449aa06b1b6cc0fb5fbbad4b3f938ed73371f7e",
-    "BuiltWith/Models/DomainApi.cs": "9a5dfdb27d03c5729c8a96ea81c3a9a2673b29467fd3089154e2185941f84c72",
+    "BuiltWith/Models/DomainApi.cs": "cf44f81806659344152554acd5df98feb96ecfea3bddb6aa7ecca7b32a5d77fe",
     "BuiltWith/Models/FreeApi.cs": "adf0698e4e3bc95f3a4c8c59d02082e35744b80beba5143e725ae30eb6e92334",
     "BuiltWith/Models/KeywordsApi.cs": "cb5fcbb183798685e8fbfc9841050275c31100937450605bd9646a528a187d7c",
     "BuiltWith/Models/KeywordSearchApi.cs": "8ccddf30a7862210f8bcdd4a8d3b8e5767c9ce61aab04c66ef000df2340f330a",
-    "BuiltWith/Models/ListsApi.cs": "90bb3025a5d7bcb264051082839b68d9a0f9d5b78d01473e5233371603e6b43f",
+    "BuiltWith/Models/ListsApi.cs": "60f9b5289713ddc2c19d3e749d8926e7b91835fedc4c99b814b4d78f9a8c75bd",
     "BuiltWith/Models/McpRegistryV2Api.cs": "70a4d4135a20572a4eace3bbaf49dc6487400051cef43a725d7e9ec14500dcf8",
     "BuiltWith/Models/ProductApi.cs": "a76c43ae8750d8ebf8eb7f0066791fcb1a4483519202d6cb6d43e9a49e8807e7",
     "BuiltWith/Models/RecommendationsApi.cs": "0627fd97fa068d68e9150aa4108c6c70efa99a92e70b89d0e52289d420d185b9",
@@ -93,7 +93,7 @@
     "DomainResult": {
       "Result": "DomainResultDetail?",
       "Meta": "DomainMeta?",
-      "Attributes": "Dictionary<string,long>?",
+      "Attributes": "IReadOnlyDictionary<string, decimal?>?",
       "FirstIndexed": "long",
       "LastIndexed": "long",
       "Lookup": "string?",
@@ -105,6 +105,10 @@
       "Paths": "DomainPath[]?"
     },
     "DomainMeta": {
+      "PrimaryBusiness": "string?",
+      "BusinessModel": "BusinessProperty[]?",
+      "TargetCustomer": "BusinessProperty[]?",
+      "CustomerSize": "BusinessProperty[]?",
       "company_reg": "DomainCompanyRegistration[]",
       "Majestic": "long",
       "Umbrella": "long",
@@ -188,20 +192,21 @@
       "Results": "ListResult[]?"
     },
     "ListResult": {
+      "META": "ListMetadata?",
       "D": "string?",
-      "FI": "long",
-      "LI": "long",
+      "FI": "double",
+      "LI": "double",
       "LOS": "string[]?",
       "Q": "long",
       "A": "long",
       "U": "long",
       "M": "long",
-      "SKU": "long",
-      "F": "long",
-      "E": "long",
+      "SKU": "long?",
+      "F": "long?",
+      "E": "long?",
       "FD": "long",
       "LD": "long",
-      "S": "long",
+      "S": "long?",
       "R": "long",
       "Country": "string?"
     },
@@ -396,6 +401,38 @@
       "IsPremium": "bool",
       "Link": "string?",
       "TrendsLink": "string?"
+    },
+    "ListFilterValue": {
+      "Id": "string?",
+      "Name": "string?"
+    },
+    "ListMetadata": {
+      "CompanyName": "string?",
+      "City": "string?",
+      "Postcode": "string?",
+      "State": "string?",
+      "Country": "string?",
+      "Vertical": "string?",
+      "PrimaryBusiness": "string?",
+      "EcommerceCategory": "string?",
+      "BusinessModel": "BusinessProperty[]?",
+      "TargetCustomer": "BusinessProperty[]?",
+      "CustomerSize": "BusinessProperty[]?",
+      "AIMaturity": "int?",
+      "AIOpenness": "int?",
+      "AIReadiness": "int?",
+      "AIVisibility": "int?",
+      "BWRank": "int?",
+      "Sitemap": "int?",
+      "company_reg": "DomainCompanyRegistration[]?",
+      "Telephones": "string[]?",
+      "Emails": "string[]?",
+      "Social": "string[]?",
+      "Titles": "string[]?"
+    },
+    "BusinessProperty": {
+      "Name": "string?",
+      "Likelihood": "int"
     }
   }
 }

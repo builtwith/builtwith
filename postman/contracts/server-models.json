@@ -70,7 +70,10 @@
       "Names": "List<DomainContact>",
       "ARank": "int",
       "QRank": "int",
-      "company_reg": "List<DomainCompanyRegistration>"
+      "company_reg": "List<DomainCompanyRegistration>",
+      "BusinessModel": "List<BusinessProperty>",
+      "TargetCustomer": "List<BusinessProperty>",
+      "CustomerSize": "List<BusinessProperty>"
     }
   },
   "DomainContact": {
@@ -199,7 +202,18 @@
       "Country": "string",
       "Vertical": "string",
       "PrimaryBusiness": "string",
-      "Titles": "List<string>"
+      "Titles": "List<string>",
+      "BusinessModel": "List<BusinessProperty>",
+      "TargetCustomer": "List<BusinessProperty>",
+      "CustomerSize": "List<BusinessProperty>",
+      "EcommerceCategory": "string",
+      "company_reg": "List<DomainCompanyRegistration>",
+      "AIMaturity": "int?",
+      "AIOpenness": "int?",
+      "AIReadiness": "int?",
+      "AIVisibility": "int?",
+      "BWRank": "int?",
+      "Sitemap": "int?"
     }
   },
   "RelationshipsApiResponse": {
